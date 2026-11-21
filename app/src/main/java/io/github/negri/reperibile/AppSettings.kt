@@ -84,7 +84,9 @@ class AppSettings(context: Context) {
         const val PREFS_NAME = "reperibile"
         const val NTFY_PACKAGE = "io.heckel.ntfy"
         val DEFAULT_WATCHED_PACKAGES = listOf("com.whatsapp", "com.whatsapp.w4b", "com.discord")
-        const val DEFAULT_NTFY_PATTERN = "(?i)(max|urgent|5)"
+        // ntfy chiama i canali "ntfy-max", oppure "ntfy-subscription-<id>-max" con i canali dedicati:
+        // l'id è un numero casuale, quindi il pattern guarda solo il suffisso della priorità
+        const val DEFAULT_NTFY_PATTERN = "-max$"
 
         private const val KEY_REJECT_UNKNOWN = "reject_unknown"
         private const val KEY_REJECT_HIDDEN = "reject_hidden"

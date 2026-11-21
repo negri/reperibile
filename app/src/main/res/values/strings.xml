@@ -17,7 +17,6 @@
     <string name="description_ntfy">%1$s (ntfy)</string>
     <string name="description_test">Prova manuale</string>
     <string name="hidden_number">numero nascosto</string>
-    <string name="log_call_rejected">Chiamata rifiutata: %1$s</string>
     <string name="log_ntfy_seen">ntfy: canale «%1$s», %2$s</string>
     <string name="log_bad_pattern">Espressione regolare non valida: %1$s</string>
 
@@ -68,7 +67,11 @@
     <string name="stop_alarm">Ferma l\'allarme</string>
 
     <string name="section_history">Storico degli allarmi</string>
+    <string name="section_rejected_calls">Chiamate rifiutate</string>
     <string name="section_technical">Registro tecnico</string>
+    <string name="log_retention_hint">Gli allarmi e le chiamate rifiutate restano per un anno, il registro tecnico per 30 giorni.</string>
+    <string name="show_all">Mostra tutto (%1$d)</string>
+    <string name="show_less">Mostra meno</string>
     <string name="clear">Cancella</string>
     <string name="empty_log">Nessun evento.</string>
 </resources>

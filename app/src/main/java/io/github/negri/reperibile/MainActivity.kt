@@ -37,9 +37,8 @@ class MainActivity : Activity() {
     private lateinit var content: LinearLayout
     private lateinit var pauseStatus: TextView
     private lateinit var starredCount: TextView
-    private lateinit var historyText: TextView
-    private lateinit var technicalText: TextView
     private val permissionRows = mutableListOf<PermissionRow>()
+    private val logSections = mutableListOf<LogSection>()
 
     private lateinit var rejectUnknownSwitch: Switch
     private lateinit var rejectHiddenSwitch: Switch
@@ -51,6 +50,11 @@ class MainActivity : Activity() {
     private lateinit var ntfyPatternInput: EditText
 
     private class PermissionRow(val status: TextView, val button: Button, val isGranted: () -> Boolean)
+
+    /** Un registro: di default mostra solo gli eventi più recenti, con un pulsante per vederli tutti. */
+    private class LogSection(val category: EventLog.Category, val text: TextView, val toggle: Button) {
+        var expanded = false
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -212,20 +216,35 @@ class MainActivity : Activity() {
 
     private fun buildLogSections() {
         addSectionTitle(R.string.section_history)
-        historyText = logTextView()
-        content.addView(historyText)
-        content.addView(button(R.string.clear) {
-            EventLog.clear(this, EventLog.Category.ALERT)
-            refresh()
+        content.addView(TextView(this).apply {
+            text = getString(R.string.log_retention_hint)
+            textSize = 12f
+            setPadding(0, 0, 0, dp(8))
         })
+        addLogSection(EventLog.Category.ALERT)
+
+        addSectionTitle(R.string.section_rejected_calls)
+        addLogSection(EventLog.Category.REJECTED_CALL)
 
         addSectionTitle(R.string.section_technical)
-        technicalText = logTextView()
-        content.addView(technicalText)
-        content.addView(button(R.string.clear) {
-            EventLog.clear(this, EventLog.Category.TECHNICAL)
+        addLogSection(EventLog.Category.TECHNICAL)
+    }
+
+    private fun addLogSection(category: EventLog.Category) {
+        val section = LogSection(category, logTextView(), button(R.string.show_less) {})
+        section.toggle.setOnClickListener {
+            section.expanded = !section.expanded
             refresh()
-        })
+        }
+        content.addView(section.text)
+        content.addView(buttonRow(
+            section.toggle,
+            button(R.string.clear) {
+                EventLog.clear(this, category)
+                refresh()
+            },
+        ))
+        logSections.add(section)
     }
 
     // ---- Stato ----
@@ -238,8 +257,14 @@ class MainActivity : Activity() {
             row.button.visibility = if (granted) View.GONE else View.VISIBLE
         }
         starredCount.text = getString(R.string.starred_count, countStarredContacts())
-        historyText.text = logText(EventLog.Category.ALERT)
-        technicalText.text = logText(EventLog.Category.TECHNICAL)
+        for (section in logSections) {
+            val total = EventLog.count(this, section.category)
+            val entries = EventLog.read(this, section.category, if (section.expanded) null else LOG_PREVIEW_ENTRIES)
+            section.text.text = if (entries.isEmpty()) getString(R.string.empty_log) else entries.joinToString("\n")
+            section.toggle.visibility = if (total > LOG_PREVIEW_ENTRIES) View.VISIBLE else View.GONE
+            section.toggle.text =
+                if (section.expanded) getString(R.string.show_less) else getString(R.string.show_all, total)
+        }
     }
 
     private fun saveOptions() {
@@ -268,11 +293,6 @@ class MainActivity : Activity() {
         } catch (e: Exception) {
             0
         }
-    }
-
-    private fun logText(category: EventLog.Category): String {
-        val entries = EventLog.read(this, category)
-        return if (entries.isEmpty()) getString(R.string.empty_log) else entries.joinToString("\n")
     }
 
     // ---- Costruzione dell'interfaccia ----
@@ -358,6 +378,7 @@ class MainActivity : Activity() {
         private const val REQUEST_ROLE = 1
         private const val REQUEST_PERMISSIONS = 2
         private const val TEST_KEY = "prova"
+        private const val LOG_PREVIEW_ENTRIES = 50
         private val RUNTIME_PERMISSIONS = arrayOf(
             Manifest.permission.READ_CONTACTS,
             Manifest.permission.READ_PHONE_STATE,

@@ -19,19 +19,15 @@ android {
     }
 
     signingConfigs {
-        create("reperibile") {
-            // In CI la chiave definitiva arriva dai segreti; altrimenti si usa la chiave di sviluppo del repository
-            val keystorePath = System.getenv("REPERIBILE_KEYSTORE")
-            if (keystorePath != null) {
+        // La chiave definitiva arriva dall'ambiente (in CI dai segreti), mai dal repository
+        val keystorePath = System.getenv("REPERIBILE_KEYSTORE")
+        if (!keystorePath.isNullOrBlank()) {
+            create("release") {
                 storeFile = file(keystorePath)
                 storePassword = System.getenv("REPERIBILE_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("REPERIBILE_KEY_ALIAS")
-                keyPassword = System.getenv("REPERIBILE_KEY_PASSWORD")
-            } else {
-                storeFile = rootProject.file("keystore/removed.jks")
-                storePassword = "removed"
-                keyAlias = "reperibile"
-                keyPassword = "removed"
+                keyAlias = System.getenv("REPERIBILE_KEY_ALIAS") ?: "reperibile"
+                // Nei keystore PKCS12 la password della chiave è quella del keystore
+                keyPassword = System.getenv("REPERIBILE_KEY_PASSWORD") ?: storePassword
             }
         }
     }
@@ -39,11 +35,10 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("reperibile")
+            // Senza la chiave definitiva l'APK di release esce non firmato, e Android non lo installa
+            signingConfig = signingConfigs.findByName("release")
         }
-        debug {
-            signingConfig = signingConfigs.getByName("reperibile")
-        }
+        // La build di debug usa la chiave di debug standard: non può aggiornare la release
     }
 
     lint {

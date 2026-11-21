@@ -6,3 +6,8 @@ local.properties
 *.iml
 captures/
 .DS_Store
+
+# Chiavi di firma: mai nel repository
+*.jks
+*.keystore
+*.p12

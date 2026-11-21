@@ -29,3 +29,9 @@ do ntfy) furam o silêncio, e quem não está na agenda é rejeitado sem deixar 
 Não há Android SDK no ambiente do Claude: o build e a verificação de compilação acontecem
 no GitHub Actions (`.github/workflows/build.yml`). Depois de um push, confira o resultado
 da execução antes de dar o trabalho por terminado.
+
+A release é assinada com a chave definitiva, que vem dos segredos do GitHub
+(`REPERIBILE_KEYSTORE_BASE64`, `REPERIBILE_KEYSTORE_PASSWORD`) e só nas builds de `main`.
+Nunca ponha chave nem senha de assinatura no repositório. A impressão digital do certificado
+fica em `tools/release-certificate.sha256`: a CI e o script de instalação conferem o APK
+contra ela.

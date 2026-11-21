@@ -19,13 +19,14 @@ class ContactDirectory(private val context: Context) {
         context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
 
     /**
-     * Cerca un numero in rubrica.
+     * Cerca un numero in rubrica: prima nel profilo personale (tutti gli account insieme) e, se non
+     * lo trova, nel profilo di lavoro, se esiste e l'amministratore lo consente.
      * Se non si può leggere la rubrica, il numero viene considerato conosciuto:
      * meglio far passare uno spammer che bloccare la moglie.
      */
     fun lookupNumber(number: String): NumberLookup {
         if (!hasPermission()) return NumberLookup(isKnown = true, isStarred = false, name = null)
-        val uri = Uri.withAppendedPath(ContactsContract.PhoneLookup.CONTENT_FILTER_URI, Uri.encode(number))
+        val uri = Uri.withAppendedPath(ContactsContract.PhoneLookup.ENTERPRISE_CONTENT_FILTER_URI, Uri.encode(number))
         val projection = arrayOf(ContactsContract.PhoneLookup.DISPLAY_NAME, ContactsContract.PhoneLookup.STARRED)
         return try {
             context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->

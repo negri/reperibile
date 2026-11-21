@@ -15,6 +15,8 @@ e da nessun altro.
   per le persone prioritarie. C'è anche un riquadro nelle Impostazioni rapide.
 - **Storico degli allarmi**: ogni notifica prioritaria resta registrata con l'esito
   (suonato, silenziato dalla pausa, non necessario perché il telefono suonava già).
+- **Chiamate rifiutate**: anche se non compaiono nel registro chiamate, restano nell'app per un
+  anno, in un elenco a parte.
 
 Requisiti: Android 16 o superiore. Nessuna libreria esterna, nessun servizio Google, nessuna
 connessione di rete.
@@ -28,6 +30,7 @@ connessione di rete.
 | Notifiche | `PriorityNotificationListener` | WhatsApp, Discord e ntfy: riconosce il mittente e fa suonare l'allarme |
 | Allarme | `AlarmController` | Suoneria e vibrazione sul flusso sveglia, con volume minimo garantito |
 | Pausa | `PauseControl`, `PauseTileService` | Pausa totale, dalla schermata o dalle Impostazioni rapide |
+| Registri | `EventLog` | Allarmi e chiamate rifiutate (un anno), registro tecnico (30 giorni), in SQLite locale |
 
 Il mittente di una notifica viene riconosciuto, nell'ordine, dall'URI del contatto collegato
 alla notifica, dal nome del mittente del messaggio e dal titolo della notifica, confrontati
@@ -35,8 +38,14 @@ con i nomi dei contatti con la stella. Per Discord, dove il nome utente non coin
 nome in rubrica, ci sono i "nomi in più" nelle opzioni. Le conversazioni di gruppo non
 contano.
 
-Per ntfy, il registro tecnico mostra l'id del canale di ogni notifica ricevuta: serve per
-regolare l'espressione regolare dei canali che fanno suonare l'allarme.
+Il numero di chi chiama viene cercato tra i contatti di tutti gli account del telefono (per
+esempio un Google personale e un Google Workspace) e, se esiste, anche nel profilo di lavoro
+di Android.
+
+Per ntfy, di default suonano i canali di priorità massima: `ntfy-max`, oppure
+`ntfy-subscription-<id>-max` per le iscrizioni con canali dedicati (espressione regolare `-max$`).
+Il registro tecnico mostra l'id del canale di ogni notifica ricevuta, per regolare l'espressione
+regolare.
 
 ## Installazione
 
@@ -48,19 +57,27 @@ Con il telefono collegato via USB e il debug USB attivo:
 ./tools/Install-Reperibile.ps1 -FromGitHub -DisableUsbDebugging
 ```
 
-Lo script installa l'APK e concede via ADB tutti i permessi, compresi quelli che Android
-nega alle app installate fuori dal Play Store ("impostazioni con limitazioni"). Alla fine
-spegne il debug USB: diverse app bancarie non aprono con le opzioni sviluppatore attive.
+Lo script scarica l'APK dell'ultima build di un push su `main` (mai di un pull request),
+controlla che sia firmato con il certificato definitivo e solo allora lo installa e concede via
+ADB tutti i permessi, compresi quelli che Android nega alle app installate fuori dal Play Store
+("impostazioni con limitazioni"). Alla fine spegne il debug USB: diverse app bancarie non aprono
+con le opzioni sviluppatore attive.
 
-Per compilare in locale servono il JDK 17 e l'Android SDK:
-
-```powershell
-./gradlew assembleRelease
-```
+Per compilare in locale servono il JDK 17 e l'Android SDK. `./gradlew assembleDebug` produce
+un APK firmato con la chiave di debug standard, che non può aggiornare quello installato;
+`./gradlew assembleRelease` firma solo con la chiave definitiva (vedi sotto), altrimenti
+l'APK esce non firmato.
 
 ## Firma
 
-L'APK è firmato con la chiave di sviluppo in un keystore di sviluppo (poi tolto dal repository), così ogni build aggiorna la precedente. **Prima di rendere pubblico il
-repository** bisogna creare una chiave nuova, tenerla fuori dal repository e passarla alla
-build con le variabili `REPERIBILE_KEYSTORE`, `REPERIBILE_KEYSTORE_PASSWORD`,
-`REPERIBILE_KEY_ALIAS` e `REPERIBILE_KEY_PASSWORD` (in CI, come segreti).
+La release è firmata con una chiave che non sta nel repository. In CI arriva dai segreti
+`REPERIBILE_KEYSTORE_BASE64` (il keystore PKCS12 in base64) e `REPERIBILE_KEYSTORE_PASSWORD`,
+e solo le build di `main` la usano. In locale la build la prende dalle variabili d'ambiente
+`REPERIBILE_KEYSTORE` (percorso del keystore) e `REPERIBILE_KEYSTORE_PASSWORD`; l'alias è
+`reperibile`, modificabile con `REPERIBILE_KEY_ALIAS`.
+
+L'impronta SHA-256 del certificato sta in `tools/release-certificate.sha256`: la CI la confronta
+con l'APK prima di pubblicarlo, e lo script di installazione prima di installarlo.
+
+Chi perde la chiave non può più aggiornare l'app: deve disinstallarla e rifare tutto. Conserva
+una copia del keystore e della password fuori da questo computer.

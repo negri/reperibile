@@ -6,6 +6,7 @@ import android.telecom.CallScreeningService
 /**
  * Filtro delle chiamate: rifiuta in silenzio chi non è in rubrica (e, se richiesto, i numeri nascosti),
  * senza notifica e, salvo diversa impostazione, senza traccia nel registro chiamate.
+ * Ogni chiamata rifiutata resta comunque nel registro dell'app (EventLog), per un anno.
  * Richiede il ruolo di "app per il filtro delle chiamate".
  */
 class ScreeningService : CallScreeningService() {
@@ -39,6 +40,6 @@ class ScreeningService : CallScreeningService() {
         respondToCall(callDetails, response)
 
         val shownNumber = if (number.isNullOrBlank()) getString(R.string.hidden_number) else number
-        EventLog.add(this, EventLog.Category.TECHNICAL, getString(R.string.log_call_rejected, shownNumber))
+        EventLog.add(this, EventLog.Category.REJECTED_CALL, shownNumber)
     }
 }

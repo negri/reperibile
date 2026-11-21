@@ -1,39 +1,116 @@
 package io.github.negri.reperibile
 
+import android.content.ContentValues
 import android.content.Context
-import java.time.LocalDateTime
+import android.database.DatabaseUtils
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+import java.time.Instant
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
- * Due registri, mostrati nella schermata principale:
- * - lo storico degli allarmi: ogni notifica prioritaria, con l'esito (suonato, in pausa, non necessario);
- * - il registro tecnico: chiamate rifiutate, canali ntfy visti, errori.
+ * Registri dell'app, mostrati nella schermata principale e salvati in un database SQLite locale
+ * (niente backup, allowBackup è spento):
+ * - lo storico degli allarmi: ogni notifica prioritaria, con l'esito, e i cambi di pausa;
+ * - le chiamate rifiutate: separate dal resto, così le notifiche ntfy non le spingono fuori;
+ * - il registro tecnico: canali ntfy visti, errori.
+ * Ogni categoria conserva gli eventi per un certo numero di giorni.
  */
 object EventLog {
 
-    enum class Category(val key: String, val maxEntries: Int) {
-        ALERT("alert_history", 300),
-        TECHNICAL("event_log", 80),
+    enum class Category(val key: String, val retentionDays: Long) {
+        ALERT("alert", 365),
+        REJECTED_CALL("rejected_call", 365),
+        TECHNICAL("technical", 30),
     }
 
-    private val timeFormat = DateTimeFormatter.ofPattern("dd/MM HH:mm:ss")
+    private val timeFormat = DateTimeFormatter.ofPattern("dd/MM/yy HH:mm:ss")
+    private val lineBreaks = Regex("""[\r\n]+""")
+
+    private var helper: Database? = null
 
     @Synchronized
-    fun add(context: Context, category: Category, message: String) {
-        val prefs = context.getSharedPreferences(AppSettings.PREFS_NAME, Context.MODE_PRIVATE)
-        val line = "${LocalDateTime.now().format(timeFormat)}  ${message.replace('\n', ' ')}"
-        val entries = listOf(line) + read(context, category).take(category.maxEntries - 1)
-        prefs.edit().putString(category.key, entries.joinToString("\n")).apply()
+    private fun database(context: Context): SQLiteDatabase {
+        val current = helper ?: Database(context.applicationContext).also { helper = it }
+        return current.writableDatabase
     }
 
-    fun read(context: Context, category: Category): List<String> {
-        val prefs = context.getSharedPreferences(AppSettings.PREFS_NAME, Context.MODE_PRIVATE)
-        val text = prefs.getString(category.key, "") ?: ""
-        return text.lines().filter { it.isNotBlank() }
+    /** Aggiunge un evento e toglie quelli della stessa categoria più vecchi del periodo di conservazione. */
+    fun add(context: Context, category: Category, message: String) {
+        val now = System.currentTimeMillis()
+        val cutoff = now - category.retentionDays * DAY_MILLIS
+        val db = database(context)
+        db.beginTransaction()
+        try {
+            db.insert(TABLE, null, ContentValues().apply {
+                put(COLUMN_TIME, now)
+                put(COLUMN_CATEGORY, category.key)
+                put(COLUMN_MESSAGE, lineBreaks.replace(message, " "))
+            })
+            db.delete(TABLE, "$COLUMN_CATEGORY = ? AND $COLUMN_TIME < $cutoff", arrayOf(category.key))
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
     }
+
+    /** Righe già formattate, dalla più recente; con [limit] solo le prime. */
+    fun read(context: Context, category: Category, limit: Int? = null): List<String> {
+        val lines = mutableListOf<String>()
+        database(context).query(
+            TABLE,
+            arrayOf(COLUMN_TIME, COLUMN_MESSAGE),
+            "$COLUMN_CATEGORY = ?",
+            arrayOf(category.key),
+            null,
+            null,
+            "$COLUMN_TIME DESC, $COLUMN_ID DESC",
+            limit?.toString(),
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                val time = Instant.ofEpochMilli(cursor.getLong(0)).atZone(ZoneId.systemDefault())
+                lines.add("${time.format(timeFormat)}  ${cursor.getString(1)}")
+            }
+        }
+        return lines
+    }
+
+    fun count(context: Context, category: Category): Long =
+        DatabaseUtils.queryNumEntries(database(context), TABLE, "$COLUMN_CATEGORY = ?", arrayOf(category.key))
 
     fun clear(context: Context, category: Category) {
-        context.getSharedPreferences(AppSettings.PREFS_NAME, Context.MODE_PRIVATE)
-            .edit().remove(category.key).apply()
+        database(context).delete(TABLE, "$COLUMN_CATEGORY = ?", arrayOf(category.key))
     }
+
+    private class Database(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+
+        init {
+            setWriteAheadLoggingEnabled(true)
+        }
+
+        override fun onCreate(db: SQLiteDatabase) {
+            db.execSQL(
+                "CREATE TABLE $TABLE (" +
+                    "$COLUMN_ID INTEGER PRIMARY KEY, " +
+                    "$COLUMN_TIME INTEGER NOT NULL, " +
+                    "$COLUMN_CATEGORY TEXT NOT NULL, " +
+                    "$COLUMN_MESSAGE TEXT NOT NULL)"
+            )
+            db.execSQL("CREATE INDEX ${TABLE}_category_time ON $TABLE ($COLUMN_CATEGORY, $COLUMN_TIME)")
+        }
+
+        override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+            // Prima versione dello schema: niente da migrare
+        }
+    }
+
+    private const val DATABASE_NAME = "events.db"
+    private const val DATABASE_VERSION = 1
+    private const val TABLE = "events"
+    private const val COLUMN_ID = "id"
+    private const val COLUMN_TIME = "time"
+    private const val COLUMN_CATEGORY = "category"
+    private const val COLUMN_MESSAGE = "message"
+    private const val DAY_MILLIS = 24L * 60 * 60 * 1000
 }
