@@ -1,0 +1,31 @@
+# Reperibile
+
+App Android pessoal para ficar "de plantão": só os contatos com estrela (e os avisos
+do ntfy) furam o silêncio, e quem não está na agenda é rejeitado sem deixar rastro. O
+`README.md` explica o funcionamento.
+
+## Convenções
+
+- Nomes de classes, métodos, propriedades e variáveis em **inglês**.
+- Comentários do código em **italiano**.
+- Interface em **italiano** primeiro: `res/values/strings.xml` é italiano. Outras línguas,
+  se vierem, entram como `values-xx`.
+- Nenhum travessão (— ou –) em texto, comentário ou string: use parênteses, vírgulas ou
+  dois-pontos.
+- Ajuda dos scripts PowerShell em italiano, baseada em comentário; o `#Requires -Version 7.4`
+  vai depois do `param`.
+
+## Plataforma
+
+- `minSdk 36`: o telefone de referência tem Android 17. Não há código para versões antigas.
+- Nenhuma dependência além do Kotlin e do framework Android: sem AndroidX, sem Google Play
+  Services. Não acrescente bibliotecas sem necessidade clara.
+- A interface é montada em código (`MainActivity`), sem layouts XML.
+- O app não pode usar acessibilidade, sobreposição de tela nem captura de tela: o Play
+  Integrity dos bancos sinaliza apps com essas capacidades.
+
+## Build
+
+Não há Android SDK no ambiente do Claude: o build e a verificação de compilação acontecem
+no GitHub Actions (`.github/workflows/build.yml`). Depois de um push, confira o resultado
+da execução antes de dar o trabalho por terminado.

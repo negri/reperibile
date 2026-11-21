@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Reperibile</string>
+    <string name="app_subtitle">Le persone che contano ti trovano sempre. Gli altri, mai.</string>
+
+    <!-- Esiti nello storico degli allarmi -->
+    <string name="outcome_played">SUONATO</string>
+    <string name="outcome_already_playing">Già in corso</string>
+    <string name="outcome_paused">Silenziato (pausa)</string>
+    <string name="outcome_not_needed">Non necessario (il telefono suona già)</string>
+    <string name="outcome_failed">Errore, impossibile suonare</string>
+
+    <!-- Descrizioni degli eventi -->
+    <string name="description_phone_call">%1$s (telefono, chiamata)</string>
+    <string name="description_app_call">%1$s (%2$s, chiamata)</string>
+    <string name="description_app_message">%1$s (%2$s, messaggio)</string>
+    <string name="description_ntfy">%1$s (ntfy)</string>
+    <string name="description_test">Prova manuale</string>
+    <string name="hidden_number">numero nascosto</string>
+    <string name="log_call_rejected">Chiamata rifiutata: %1$s</string>
+    <string name="log_ntfy_seen">ntfy: canale «%1$s», %2$s</string>
+    <string name="log_bad_pattern">Espressione regolare non valida: %1$s</string>
+
+    <!-- Pausa -->
+    <string name="tile_label">Pausa Reperibile</string>
+    <string name="pause_status_active">Allarmi attivi</string>
+    <string name="pause_status_indefinite">In pausa finché non la togli</string>
+    <string name="pause_status_until">In pausa fino alle %1$s</string>
+    <string name="history_pause_until">Pausa attivata fino alle %1$s</string>
+    <string name="history_pause_indefinite">Pausa attivata a tempo indeterminato</string>
+    <string name="history_pause_off">Pausa tolta, allarmi attivi</string>
+
+    <!-- Schermata principale -->
+    <string name="section_pause">Pausa totale</string>
+    <string name="pause_explanation">In pausa non suona nessun allarme, nemmeno per le persone prioritarie. Le chiamate sconosciute continuano a essere rifiutate. Per attivarla con un tocco, aggiungi il riquadro «Pausa Reperibile» alle Impostazioni rapide.</string>
+    <string name="pause_1h">1 ora</string>
+    <string name="pause_2h">2 ore</string>
+    <string name="pause_3h">3 ore</string>
+    <string name="pause_indefinite">Finché non la tolgo</string>
+    <string name="pause_resume">Riprendi</string>
+
+    <string name="section_permissions">Permessi</string>
+    <string name="perm_call_screening">Filtro delle chiamate</string>
+    <string name="perm_notifications">Accesso alle notifiche</string>
+    <string name="perm_contacts_phone">Rubrica, telefono e registro chiamate</string>
+    <string name="perm_dnd">Accesso al Non disturbare</string>
+    <string name="perm_battery">Nessuna ottimizzazione della batteria</string>
+    <string name="perm_granted">concesso</string>
+    <string name="perm_missing">MANCANTE</string>
+    <string name="perm_grant">Concedi</string>
+    <string name="perm_restricted_hint">Se Android dice che l\'impostazione è soggetta a limitazioni: Info app, menu ⋮, «Consenti impostazioni con limitazioni». Oppure installa con lo script Install-Reperibile.ps1, che concede tutto via ADB.</string>
+    <string name="starred_count">Persone prioritarie (contatti con la stella): %1$d</string>
+
+    <string name="section_options">Opzioni</string>
+    <string name="opt_reject_unknown">Rifiuta in silenzio chi non è in rubrica</string>
+    <string name="opt_reject_hidden">Rifiuta i numeri nascosti</string>
+    <string name="opt_log_rejected">Registra le chiamate rifiutate nel registro chiamate</string>
+    <string name="opt_alarm_always">Suona l\'allarme anche quando il telefono squillerebbe comunque</string>
+    <string name="opt_volume">Volume minimo della sveglia durante l\'allarme (%)</string>
+    <string name="opt_extra_names">Nomi in più, uno per riga (per esempio i nomi utente di Discord)</string>
+    <string name="opt_watched_packages">App di messaggi sorvegliate (pacchetti, uno per riga)</string>
+    <string name="opt_ntfy_pattern">Canali ntfy che fanno suonare l\'allarme (espressione regolare sull\'id del canale)</string>
+    <string name="save">Salva</string>
+    <string name="saved">Impostazioni salvate</string>
+
+    <string name="section_test">Prova</string>
+    <string name="test_alarm">Prova l\'allarme (5 secondi)</string>
+    <string name="stop_alarm">Ferma l\'allarme</string>
+
+    <string name="section_history">Storico degli allarmi</string>
+    <string name="section_technical">Registro tecnico</string>
+    <string name="clear">Cancella</string>
+    <string name="empty_log">Nessun evento.</string>
+</resources>
