@@ -84,26 +84,11 @@ una copia del keystore e della password fuori da questo computer.
 
 ## Repository F-Droid
 
-Ogni push su `main` pubblica anche un repository F-Droid su GitHub Pages, con l'APK già firmato
-con la chiave di release (vedi sopra) e la descrizione in italiano, inglese, portoghese e
-spagnolo. Per aggiungerlo in F-Droid: Impostazioni, Repository, Aggiungi, e inserisci
-
-```
-https://negri.github.io/reperibile/repo
-```
-
-Per verificare la chiave dell'indice, l'impronta SHA-256 sta in `fdroid/repo-certificate.sha256`
-(F-Droid la mostra all'aggiunta del repository, oppure aggiungi `?fingerprint=<impronta>` all'indirizzo).
-L'impronta dell'APK resta quella di `tools/release-certificate.sha256`.
-
-Configurazione, una sola volta:
-
-1. Abilita GitHub Pages nel repository (Settings, Pages, Source: GitHub Actions).
-2. Lancia `./tools/New-FdroidRepoKey.ps1`: crea la chiave del repository, la mette nei segreti
-   `FDROID_KEYSTORE_BASE64` e `FDROID_KEYSTORE_PASSWORD` e scrive l'impronta in
-   `fdroid/repo-certificate.sha256`. Fai il commit di quel file e il push su `main`.
-3. Conserva keystore e password fuori da questo computer: chi li perde deve rifare il repository
-   e riaggiungerlo in F-Droid.
+Ogni build di `main` firmata carica l'APK come release del repository
+[negri/fdroid](https://github.com/negri/fdroid), che pubblica l'indice F-Droid per tutte le
+mie app Android pubbliche (indirizzo e impronta nel README di quel repository). Qui serve solo
+il segreto `FDROID_REPO_TOKEN` (token con accesso a quel repository, vedi lì). Descrizioni,
+licenza e impronta del certificato di questa app stanno in quel repository.
 
 Progetto personale, nessuna garanzia: chi lo usa lo fa a proprio rischio.
 
