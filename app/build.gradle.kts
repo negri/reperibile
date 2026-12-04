@@ -14,7 +14,9 @@ android {
         // Android 16 o superiore: il telefono di riferimento ha Android 17
         minSdk = 36
         targetSdk = 36
-        versionCode = 1
+        // In CI il codice di versione cresce a ogni build (numero dell'esecuzione), così
+        // F-Droid vede ogni build di main come un aggiornamento
+        versionCode = System.getenv("REPERIBILE_VERSION_CODE")?.toIntOrNull() ?: 1
         versionName = "0.1.0"
     }
 

@@ -1,0 +1,1 @@
+Solo los contactos con estrella y los avisos de ntfy rompen el silencio

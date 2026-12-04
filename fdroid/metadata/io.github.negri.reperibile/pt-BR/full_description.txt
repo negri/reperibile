@@ -1,0 +1,11 @@
+O Reperibile é um app pessoal de plantão: só os contatos com estrela (e os avisos do ntfy) tocam mesmo no silencioso e no Não perturbe. Quem não está na agenda é rejeitado em silêncio, sem deixar rastro.
+
+* Chamadas, mensagens de WhatsApp e Discord de contatos com estrela fazem soar um alarme no fluxo de alarme.
+* Chamadas de números fora da agenda são rejeitadas em silêncio, sem notificação e (por padrão) sem registro no histórico de chamadas.
+* Avisos dos seus servidores pelo ntfy: notificações num canal de prioridade máxima tocam como uma chamada.
+* Pausa total por 1, 2 ou 3 horas, ou até você desligar, também pelas Configurações rápidas.
+* Histórico de alarmes e de chamadas rejeitadas, guardado só no telefone.
+
+Requer Android 16 ou superior. Sem bibliotecas externas, sem serviços do Google, sem conexão de rede.
+
+App pessoal publicado num repositório pessoal. Sem nenhuma garantia: use por sua conta e risco.
