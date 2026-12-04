@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /**
  * Registri dell'app, mostrati nella schermata principale e salvati in un database SQLite locale
@@ -25,7 +26,9 @@ object EventLog {
         TECHNICAL("technical", 30),
     }
 
-    private val timeFormat = DateTimeFormatter.ofPattern("dd/MM/yy HH:mm:ss")
+    // Data e ora nel formato della lingua corrente, con i secondi (per esempio "03/12/2026 23:46:14")
+    private fun timeFormat(): DateTimeFormatter =
+        DateTimeFormatter.ofLocalizedPattern("yMdjms").withLocale(Locale.getDefault())
     private val lineBreaks = Regex("""[\r\n]+""")
 
     private var helper: Database? = null
@@ -58,6 +61,7 @@ object EventLog {
     /** Righe già formattate, dalla più recente; con [limit] solo le prime. */
     fun read(context: Context, category: Category, limit: Int? = null): List<String> {
         val lines = mutableListOf<String>()
+        val timeFormat = timeFormat()
         database(context).query(
             TABLE,
             arrayOf(COLUMN_TIME, COLUMN_MESSAGE),

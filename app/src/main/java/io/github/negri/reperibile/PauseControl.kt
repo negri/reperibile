@@ -6,14 +6,14 @@ import android.service.quicksettings.TileService
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
 /**
  * Pausa totale degli allarmi, condivisa tra la schermata principale e il riquadro delle Impostazioni rapide.
  * Ogni cambio finisce nello storico degli allarmi.
  */
 object PauseControl {
-
-    private val timeFormat = DateTimeFormatter.ofPattern("HH:mm")
 
     fun pauseFor(context: Context, minutes: Long) {
         val settings = AppSettings(context)
@@ -46,7 +46,7 @@ object PauseControl {
     }
 
     private fun untilText(epochMillis: Long): String =
-        Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()).format(timeFormat)
+        Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(Locale.getDefault()))
 
     private fun afterChange(context: Context, historyMessage: String) {
         if (AppSettings(context).isPaused) AlarmController.stop(null)
