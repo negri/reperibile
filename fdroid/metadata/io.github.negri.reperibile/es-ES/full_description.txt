@@ -9,3 +9,5 @@ Reperibile es una app personal de guardia: solo los contactos con estrella (y lo
 Requiere Android 16 o superior. Sin bibliotecas externas, sin servicios de Google, sin conexión de red.
 
 App personal publicada en un repositorio personal. Sin ninguna garantía: úsala bajo su propio riesgo.
+
+Software libre, bajo la licencia GNU GPL versión 3.

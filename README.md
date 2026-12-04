@@ -81,3 +81,7 @@ con l'APK prima di pubblicarlo, e lo script di installazione prima di installarl
 
 Chi perde la chiave non può più aggiornare l'app: deve disinstallarla e rifare tutto. Conserva
 una copia del keystore e della password fuori da questo computer.
+
+## Licenza
+
+GNU General Public License, versione 3 (vedi `LICENSE`). Nessuna garanzia: usalo a tuo rischio.

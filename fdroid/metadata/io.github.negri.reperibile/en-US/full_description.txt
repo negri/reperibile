@@ -9,3 +9,5 @@ Reperibile is a personal on-call app: only your starred contacts (and ntfy alert
 Requires Android 16 or later. No external libraries, no Google services, no network connection.
 
 This is a personal app published in a personal repository. No warranty of any kind: use it at your own risk.
+
+Free software, licensed under the GNU GPL version 3.
