@@ -5,9 +5,8 @@ import android.content.Context
 import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import android.icu.text.DateFormat
+import java.util.Date
 import java.util.Locale
 
 /**
@@ -27,8 +26,8 @@ object EventLog {
     }
 
     // Data e ora nel formato della lingua corrente, con i secondi (per esempio "03/12/2026 23:46:14")
-    private fun timeFormat(): DateTimeFormatter =
-        DateTimeFormatter.ofLocalizedPattern("yMdjms").withLocale(Locale.getDefault())
+    private fun timeFormat(): DateFormat =
+        DateFormat.getInstanceForSkeleton("yMdjms", Locale.getDefault())
     private val lineBreaks = Regex("""[\r\n]+""")
 
     private var helper: Database? = null
@@ -73,8 +72,7 @@ object EventLog {
             limit?.toString(),
         ).use { cursor ->
             while (cursor.moveToNext()) {
-                val time = Instant.ofEpochMilli(cursor.getLong(0)).atZone(ZoneId.systemDefault())
-                lines.add("${time.format(timeFormat)}  ${cursor.getString(1)}")
+                lines.add("${timeFormat.format(Date(cursor.getLong(0)))}  ${cursor.getString(1)}")
             }
         }
         return lines
