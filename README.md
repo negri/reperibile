@@ -84,4 +84,4 @@ una copia del keystore e della password fuori da questo computer.
 
 ## Licenza
 
-GNU General Public License, versione 3 (vedi `LICENSE`). Nessuna garanzia: usalo a tuo rischio.
+GNU General Public License, versione 3 o successiva (vedi `LICENSE`). Nessuna garanzia: usalo a tuo rischio.

@@ -10,4 +10,4 @@ Requires Android 16 or later. No external libraries, no Google services, no netw
 
 This is a personal app published in a personal repository. No warranty of any kind: use it at your own risk.
 
-Free software, licensed under the GNU GPL version 3.
+Free software, licensed under the GNU GPL version 3 or later.

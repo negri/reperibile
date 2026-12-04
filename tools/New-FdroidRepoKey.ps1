@@ -46,7 +46,7 @@ $password = -join (1..32 | ForEach-Object { $chars[[System.Security.Cryptography
 
 & keytool -genkeypair -keystore $KeystorePath -storetype PKCS12 -alias $alias `
     -keyalg RSA -keysize 4096 -validity 10000 `
-    -dname 'CN=Reperibile F-Droid repository, O=JP Negri' `
+    -dname 'CN=Reperibile F-Droid repository, O=Reperibile' `
     -storepass $password -keypass $password
 if ($LASTEXITCODE -ne 0) { throw 'keytool non ha creato il keystore.' }
 

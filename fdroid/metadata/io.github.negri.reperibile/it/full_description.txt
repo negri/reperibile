@@ -10,4 +10,4 @@ Richiede Android 16 o superiore. Nessuna libreria esterna, nessun servizio Googl
 
 App personale pubblicata in un repository personale. Nessuna garanzia: usala a tuo rischio.
 
-Software libero, con licenza GNU GPL versione 3.
+Software libero, con licenza GNU GPL versione 3 o successiva.

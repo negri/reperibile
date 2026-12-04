@@ -127,7 +127,7 @@ jobs:
           keystore: keystore.p12
           keystorepass: {env: FDROID_KEY_STORE_PASS}
           keypass: {env: FDROID_KEY_PASS}
-          keydname: CN=Reperibile F-Droid repository, O=JP Negri
+          keydname: CN=Reperibile F-Droid repository, O=Reperibile
           EOF
 
       - name: Genera e firma l'indice
