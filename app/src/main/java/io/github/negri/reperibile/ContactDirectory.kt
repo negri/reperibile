@@ -69,6 +69,17 @@ class ContactDirectory(private val context: Context) {
         return names
     }
 
+    /** Nome visualizzato del contatto a cui punta l'URI (content://), o null se non si riesce a leggerlo. */
+    fun displayNameForUri(uri: Uri): String? {
+        if (!hasPermission() || uri.scheme != "content") return null
+        return try {
+            context.contentResolver.query(uri, arrayOf(ContactsContract.Contacts.DISPLAY_NAME), null, null, null)
+                ?.use { cursor -> if (cursor.moveToFirst()) cursor.getString(0)?.takeIf { it.isNotBlank() } else null }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     /** Vero se l'URI (content:// di un contatto, oppure tel:) punta a un contatto con la stella. */
     fun isStarredUri(uri: Uri): Boolean {
         if (!hasPermission()) return false

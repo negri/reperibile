@@ -16,6 +16,7 @@
     <string name="description_app_message">%1$s (%2$s, message)</string>
     <string name="description_ntfy">%1$s (ntfy)</string>
     <string name="description_test">Manual test</string>
+    <string name="unknown_contact">Priority contact</string>
     <string name="hidden_number">hidden number</string>
     <string name="log_ntfy_seen">ntfy: channel “%1$s”, %2$s</string>
     <string name="log_bad_pattern">Invalid regular expression: %1$s</string>
@@ -56,6 +57,7 @@
     <string name="opt_log_rejected">Record rejected calls in the call log</string>
     <string name="opt_alarm_always">Sound the alarm even when the phone would ring anyway</string>
     <string name="opt_volume">Minimum alarm volume during an alarm (%)</string>
+    <string name="opt_message_repeats">Repeats of the message sound (1 to 5)</string>
     <string name="opt_extra_names">Extra names, one per line (for example Discord usernames)</string>
     <string name="opt_watched_packages">Watched messaging apps (packages, one per line)</string>
     <string name="opt_ntfy_pattern">ntfy channels that sound the alarm (regular expression on the channel id)</string>
@@ -69,8 +71,8 @@
     <string name="section_history">Alarm history</string>
     <string name="section_rejected_calls">Rejected calls</string>
     <string name="section_technical">Technical log</string>
-    <string name="log_retention_hint">Alarms and rejected calls are kept for one year, the technical log for 30 days.</string>
-    <string name="show_all">Show all (%1$d)</string>
+    <string name="log_retention_hint">All records are kept for 30 days.</string>
+    <string name="show_more">Show 100 more (%1$d left)</string>
     <string name="show_less">Show less</string>
     <string name="clear">Clear</string>
     <string name="empty_log">No events.</string>

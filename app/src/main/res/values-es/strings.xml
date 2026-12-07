@@ -16,6 +16,7 @@
     <string name="description_app_message">%1$s (%2$s, mensaje)</string>
     <string name="description_ntfy">%1$s (ntfy)</string>
     <string name="description_test">Prueba manual</string>
+    <string name="unknown_contact">Contacto prioritario</string>
     <string name="hidden_number">número oculto</string>
     <string name="log_ntfy_seen">ntfy: canal «%1$s», %2$s</string>
     <string name="log_bad_pattern">Expresión regular no válida: %1$s</string>
@@ -56,6 +57,7 @@
     <string name="opt_log_rejected">Registrar las llamadas rechazadas en el registro de llamadas</string>
     <string name="opt_alarm_always">Hacer sonar la alarma incluso cuando el teléfono sonaría de todos modos</string>
     <string name="opt_volume">Volumen mínimo del despertador durante la alarma (%)</string>
+    <string name="opt_message_repeats">Repeticiones del sonido de los mensajes (de 1 a 5)</string>
     <string name="opt_extra_names">Nombres adicionales, uno por línea (por ejemplo, nombres de usuario de Discord)</string>
     <string name="opt_watched_packages">Aplicaciones de mensajes vigiladas (paquetes, uno por línea)</string>
     <string name="opt_ntfy_pattern">Canales de ntfy que hacen sonar la alarma (expresión regular sobre el id del canal)</string>
@@ -69,8 +71,8 @@
     <string name="section_history">Historial de alarmas</string>
     <string name="section_rejected_calls">Llamadas rechazadas</string>
     <string name="section_technical">Registro técnico</string>
-    <string name="log_retention_hint">Las alarmas y las llamadas rechazadas se conservan un año, el registro técnico 30 días.</string>
-    <string name="show_all">Mostrar todo (%1$d)</string>
+    <string name="log_retention_hint">Todos los registros se conservan 30 días.</string>
+    <string name="show_more">Mostrar 100 más (quedan %1$d)</string>
     <string name="show_less">Mostrar menos</string>
     <string name="clear">Borrar</string>
     <string name="empty_log">Ningún evento.</string>

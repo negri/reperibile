@@ -16,6 +16,7 @@
     <string name="description_app_message">%1$s (%2$s, messaggio)</string>
     <string name="description_ntfy">%1$s (ntfy)</string>
     <string name="description_test">Prova manuale</string>
+    <string name="unknown_contact">Contatto prioritario</string>
     <string name="hidden_number">numero nascosto</string>
     <string name="log_ntfy_seen">ntfy: canale «%1$s», %2$s</string>
     <string name="log_bad_pattern">Espressione regolare non valida: %1$s</string>
@@ -56,6 +57,7 @@
     <string name="opt_log_rejected">Registra le chiamate rifiutate nel registro chiamate</string>
     <string name="opt_alarm_always">Suona l\'allarme anche quando il telefono squillerebbe comunque</string>
     <string name="opt_volume">Volume minimo della sveglia durante l\'allarme (%)</string>
+    <string name="opt_message_repeats">Ripetizioni del suono dei messaggi (da 1 a 5)</string>
     <string name="opt_extra_names">Nomi in più, uno per riga (per esempio i nomi utente di Discord)</string>
     <string name="opt_watched_packages">App di messaggi sorvegliate (pacchetti, uno per riga)</string>
     <string name="opt_ntfy_pattern">Canali ntfy che fanno suonare l\'allarme (espressione regolare sull\'id del canale)</string>
@@ -69,8 +71,8 @@
     <string name="section_history">Storico degli allarmi</string>
     <string name="section_rejected_calls">Chiamate rifiutate</string>
     <string name="section_technical">Registro tecnico</string>
-    <string name="log_retention_hint">Gli allarmi e le chiamate rifiutate restano per un anno, il registro tecnico per 30 giorni.</string>
-    <string name="show_all">Mostra tutto (%1$d)</string>
+    <string name="log_retention_hint">Tutti i registri restano per 30 giorni.</string>
+    <string name="show_more">Mostra altri 100 (ne restano %1$d)</string>
     <string name="show_less">Mostra meno</string>
     <string name="clear">Cancella</string>
     <string name="empty_log">Nessun evento.</string>

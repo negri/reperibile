@@ -189,8 +189,10 @@ object AlarmController {
         }
 
         val soundType = if (kind == Kind.MESSAGE) RingtoneManager.TYPE_NOTIFICATION else RingtoneManager.TYPE_RINGTONE
-        player = createPlayer(ctx, RingtoneManager.getDefaultUri(soundType))
-            ?: createPlayer(ctx, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))
+        // Le chiamate suonano in ciclo; i messaggi solo il numero di volte scelto (di default una)
+        val repeats = if (kind == Kind.MESSAGE) settings.messageRepeats else null
+        player = createPlayer(ctx, RingtoneManager.getDefaultUri(soundType), repeats)
+            ?: createPlayer(ctx, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), repeats)
 
         val vibrator = ctx.getSystemService(VibratorManager::class.java)?.defaultVibrator
         val pattern = longArrayOf(0L, 800L, 400L, 800L, 400L)
@@ -204,7 +206,7 @@ object AlarmController {
         return true
     }
 
-    private fun createPlayer(ctx: Context, uri: Uri?): MediaPlayer? {
+    private fun createPlayer(ctx: Context, uri: Uri?, repeats: Int?): MediaPlayer? {
         if (uri == null) return null
         val mediaPlayer = MediaPlayer()
         return try {
@@ -215,7 +217,14 @@ object AlarmController {
                     .build()
             )
             mediaPlayer.setDataSource(ctx, uri)
-            mediaPlayer.isLooping = true
+            if (repeats == null) {
+                mediaPlayer.isLooping = true
+            } else {
+                var remaining = repeats - 1
+                mediaPlayer.setOnCompletionListener {
+                    if (remaining-- > 0) it.start()
+                }
+            }
             mediaPlayer.prepare()
             mediaPlayer.start()
             mediaPlayer

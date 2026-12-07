@@ -20,8 +20,8 @@ import java.util.Locale
 object EventLog {
 
     enum class Category(val key: String, val retentionDays: Long) {
-        ALERT("alert", 365),
-        REJECTED_CALL("rejected_call", 365),
+        ALERT("alert", 30),
+        REJECTED_CALL("rejected_call", 30),
         TECHNICAL("technical", 30),
     }
 

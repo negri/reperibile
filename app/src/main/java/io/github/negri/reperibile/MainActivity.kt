@@ -45,15 +45,16 @@ class MainActivity : Activity() {
     private lateinit var logRejectedSwitch: Switch
     private lateinit var alarmAlwaysSwitch: Switch
     private lateinit var volumeInput: EditText
+    private lateinit var messageRepeatsInput: EditText
     private lateinit var extraNamesInput: EditText
     private lateinit var packagesInput: EditText
     private lateinit var ntfyPatternInput: EditText
 
     private class PermissionRow(val status: TextView, val button: Button, val isGranted: () -> Boolean)
 
-    /** Un registro: di default mostra solo gli eventi più recenti, con un pulsante per vederli tutti. */
-    private class LogSection(val category: EventLog.Category, val text: TextView, val toggle: Button) {
-        var expanded = false
+    /** Un registro: mostra gli eventi più recenti, con un pulsante per caricarne altri a blocchi. */
+    private class LogSection(val category: EventLog.Category, val text: TextView, val more: Button, val less: Button) {
+        var limit = LOG_PAGE_ENTRIES
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -177,6 +178,11 @@ class MainActivity : Activity() {
         alarmAlwaysSwitch = addSwitch(R.string.opt_alarm_always, settings.alarmAlways)
 
         volumeInput = addInput(R.string.opt_volume, settings.alarmVolumePercent.toString(), InputType.TYPE_CLASS_NUMBER)
+        messageRepeatsInput = addInput(
+            R.string.opt_message_repeats,
+            settings.messageRepeats.toString(),
+            InputType.TYPE_CLASS_NUMBER,
+        )
         extraNamesInput = addInput(
             R.string.opt_extra_names,
             settings.extraNames.joinToString("\n"),
@@ -231,14 +237,19 @@ class MainActivity : Activity() {
     }
 
     private fun addLogSection(category: EventLog.Category) {
-        val section = LogSection(category, logTextView(), button(R.string.show_less) {})
-        section.toggle.setOnClickListener {
-            section.expanded = !section.expanded
+        val section = LogSection(category, logTextView(), button(R.string.show_less) {}, button(R.string.show_less) {})
+        section.more.setOnClickListener {
+            section.limit += LOG_MORE_ENTRIES
+            refresh()
+        }
+        section.less.setOnClickListener {
+            section.limit = LOG_PAGE_ENTRIES
             refresh()
         }
         content.addView(section.text)
         content.addView(buttonRow(
-            section.toggle,
+            section.more,
+            section.less,
             button(R.string.clear) {
                 EventLog.clear(this, category)
                 refresh()
@@ -259,11 +270,11 @@ class MainActivity : Activity() {
         starredCount.text = getString(R.string.starred_count, countStarredContacts())
         for (section in logSections) {
             val total = EventLog.count(this, section.category)
-            val entries = EventLog.read(this, section.category, if (section.expanded) null else LOG_PREVIEW_ENTRIES)
+            val entries = EventLog.read(this, section.category, section.limit)
             section.text.text = if (entries.isEmpty()) getString(R.string.empty_log) else entries.joinToString("\n")
-            section.toggle.visibility = if (total > LOG_PREVIEW_ENTRIES) View.VISIBLE else View.GONE
-            section.toggle.text =
-                if (section.expanded) getString(R.string.show_less) else getString(R.string.show_all, total)
+            section.more.visibility = if (total > section.limit) View.VISIBLE else View.GONE
+            section.more.text = getString(R.string.show_more, total - section.limit)
+            section.less.visibility = if (section.limit > LOG_PAGE_ENTRIES) View.VISIBLE else View.GONE
         }
     }
 
@@ -274,6 +285,8 @@ class MainActivity : Activity() {
         settings.alarmAlways = alarmAlwaysSwitch.isChecked
         volumeInput.text.toString().toIntOrNull()?.let { settings.alarmVolumePercent = it }
         volumeInput.setText(settings.alarmVolumePercent.toString())
+        messageRepeatsInput.text.toString().toIntOrNull()?.let { settings.messageRepeats = it }
+        messageRepeatsInput.setText(settings.messageRepeats.toString())
         settings.extraNames = extraNamesInput.text.toString().lines()
         settings.watchedPackages = packagesInput.text.toString().lines()
         settings.ntfyChannelPattern = ntfyPatternInput.text.toString()
@@ -378,7 +391,8 @@ class MainActivity : Activity() {
         private const val REQUEST_ROLE = 1
         private const val REQUEST_PERMISSIONS = 2
         private const val TEST_KEY = "prova"
-        private const val LOG_PREVIEW_ENTRIES = 50
+        private const val LOG_PAGE_ENTRIES = 30
+        private const val LOG_MORE_ENTRIES = 100
         private val RUNTIME_PERMISSIONS = arrayOf(
             Manifest.permission.READ_CONTACTS,
             Manifest.permission.READ_PHONE_STATE,

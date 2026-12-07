@@ -15,8 +15,8 @@ e da nessun altro.
   per le persone prioritarie. C'è anche un riquadro nelle Impostazioni rapide.
 - **Storico degli allarmi**: ogni notifica prioritaria resta registrata con l'esito
   (suonato, silenziato dalla pausa, non necessario perché il telefono suonava già).
-- **Chiamate rifiutate**: anche se non compaiono nel registro chiamate, restano nell'app per un
-  anno, in un elenco a parte.
+- **Chiamate rifiutate**: anche se non compaiono nel registro chiamate, restano nell'app per 30
+  giorni, in un elenco a parte.
 
 Requisiti: Android 16 o superiore. Nessuna libreria esterna, nessun servizio Google, nessuna
 connessione di rete.
@@ -30,7 +30,7 @@ connessione di rete.
 | Notifiche | `PriorityNotificationListener` | WhatsApp, Discord e ntfy: riconosce il mittente e fa suonare l'allarme |
 | Allarme | `AlarmController` | Suoneria e vibrazione sul flusso sveglia, con volume minimo garantito |
 | Pausa | `PauseControl`, `PauseTileService` | Pausa totale, dalla schermata o dalle Impostazioni rapide |
-| Registri | `EventLog` | Allarmi e chiamate rifiutate (un anno), registro tecnico (30 giorni), in SQLite locale |
+| Registri | `EventLog` | Allarmi e chiamate rifiutate e registro tecnico (30 giorni), in SQLite locale |
 
 Il mittente di una notifica viene riconosciuto, nell'ordine, dall'URI del contatto collegato
 alla notifica, dal nome del mittente del messaggio e dal titolo della notifica, confrontati

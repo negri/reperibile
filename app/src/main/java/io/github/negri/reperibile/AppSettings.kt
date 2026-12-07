@@ -35,6 +35,11 @@ class AppSettings(context: Context) {
         get() = prefs.getInt(KEY_ALARM_VOLUME, 80)
         set(value) = prefs.edit().putInt(KEY_ALARM_VOLUME, value.coerceIn(10, 100)).apply()
 
+    /** Quante volte suona il suono di un messaggio (da 1 a 5), nei pochi secondi del richiamo. */
+    var messageRepeats: Int
+        get() = prefs.getInt(KEY_MESSAGE_REPEATS, 1)
+        set(value) = prefs.edit().putInt(KEY_MESSAGE_REPEATS, value.coerceIn(1, 5)).apply()
+
     /**
      * Nomi in più da trattare come prioritari (per esempio i nomi utente di Discord,
      * che non coincidono con il nome in rubrica). Uno per riga.
@@ -93,6 +98,7 @@ class AppSettings(context: Context) {
         private const val KEY_LOG_REJECTED = "log_rejected"
         private const val KEY_ALARM_ALWAYS = "alarm_always"
         private const val KEY_ALARM_VOLUME = "alarm_volume"
+        private const val KEY_MESSAGE_REPEATS = "message_repeats"
         private const val KEY_EXTRA_NAMES = "extra_names"
         private const val KEY_WATCHED_PACKAGES = "watched_packages"
         private const val KEY_NTFY_PATTERN = "ntfy_pattern"

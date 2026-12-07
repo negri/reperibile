@@ -101,13 +101,13 @@ class PriorityNotificationListener : NotificationListenerService() {
 
         val people = extras.getParcelableArrayList(Notification.EXTRA_PEOPLE_LIST, Person::class.java).orEmpty()
         for (person in people) {
-            person.uri?.let { if (contacts.isStarredUri(Uri.parse(it))) return person.name?.toString() ?: it }
+            person.uri?.let { if (contacts.isStarredUri(Uri.parse(it))) return personLabel(person, contacts) }
             person.name?.let { candidateNames.add(it) }
         }
 
         extras.getParcelableArray(Notification.EXTRA_MESSAGES, Bundle::class.java)?.forEach { message ->
             message.getParcelable(MESSAGE_SENDER_PERSON, Person::class.java)?.let { person ->
-                person.uri?.let { if (contacts.isStarredUri(Uri.parse(it))) return person.name?.toString() ?: it }
+                person.uri?.let { if (contacts.isStarredUri(Uri.parse(it))) return personLabel(person, contacts) }
                 person.name?.let { candidateNames.add(it) }
             }
             message.getCharSequence(MESSAGE_SENDER)?.let { candidateNames.add(it) }
@@ -121,6 +121,13 @@ class PriorityNotificationListener : NotificationListenerService() {
             val normalized = ContactDirectory.normalizeName(name)
             normalized.isNotEmpty() && normalized in priorityNames
         }?.toString()
+    }
+
+    /** Nome da mostrare nel registro: mai l'URI grezzo (codice illeggibile), al peggio un testo generico. */
+    private fun personLabel(person: Person, contacts: ContactDirectory): String {
+        person.name?.toString()?.takeIf { it.isNotBlank() }?.let { return it }
+        person.uri?.let { contacts.displayNameForUri(Uri.parse(it)) }?.let { return it }
+        return getString(R.string.unknown_contact)
     }
 
     private fun isInCooldown(key: String): Boolean {
